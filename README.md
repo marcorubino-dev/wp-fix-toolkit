@@ -100,3 +100,8 @@ Audit events are append-only by application policy, not immutable against direct
 **Stage:** Execution-safety foundations
 
 This project is under active development. Contracts and behavior may evolve before a stable release. No production repair workflow should be assumed available yet.
+
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidelines, design constraints, and testing expectations.
