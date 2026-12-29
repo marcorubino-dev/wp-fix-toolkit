@@ -51,8 +51,12 @@ final class ActionContext
         foreach ($value as $key => $item) {
             if (is_array($item)) {
                 $copy[$key] = self::copy_array($item);
-            } elseif (is_object($item) || is_resource($item)) {
-                throw new InvalidArgumentException('Action parameters must contain scalar values and arrays only.');
+            } elseif (
+                is_object($item)
+                || is_resource($item)
+                || (is_float($item) && !is_finite($item))
+            ) {
+                throw new InvalidArgumentException('Action parameters must contain finite scalar values and arrays only.');
             } else {
                 $copy[$key] = $item;
             }
