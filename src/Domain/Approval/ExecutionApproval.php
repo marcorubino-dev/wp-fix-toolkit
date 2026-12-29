@@ -24,9 +24,12 @@ final class ExecutionApproval
         $approved_by,
         $approved_at
     ) {
-        if (!is_string($execution_uuid) || $execution_uuid === ''
-            || !is_string($action_id) || $action_id === ''
-            || !is_string($action_version) || $action_version === ''
+        if (!is_string($execution_uuid)
+            || !preg_match('/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i', $execution_uuid)
+            || !is_string($action_id)
+            || !preg_match('/^[a-z0-9][a-z0-9._-]*\\/[a-z0-9][a-z0-9._-]*$/', $action_id)
+            || !is_string($action_version)
+            || !preg_match('/^[0-9]+\\.[0-9]+\\.[0-9]+(?:[-+][a-zA-Z0-9.-]+)?$/', $action_version)
             || !is_string($operation_fingerprint)
             || !preg_match('/^[a-f0-9]{64}$/i', $operation_fingerprint)
             || !is_int($approved_by) || $approved_by < 1
