@@ -69,7 +69,7 @@ final class ActionContextTest extends TestCase
     }
     public function test_rejects_malformed_execution_uuids()
     {
-        $this->expectException(\\InvalidArgumentException::class);
+        $this->expectException(\InvalidArgumentException::class);
 
         new ActionContext(
             '------------------------------------',
@@ -82,7 +82,7 @@ final class ActionContextTest extends TestCase
     }
     public function test_rejects_non_finite_float_parameters()
     {
-        $this->expectException(\\InvalidArgumentException::class);
+        $this->expectException(\InvalidArgumentException::class);
 
         new ActionContext(
             '123e4567-e89b-12d3-a456-426614174000',
