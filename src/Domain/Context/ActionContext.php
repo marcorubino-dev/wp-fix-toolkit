@@ -21,7 +21,7 @@ final class ActionContext
         array $parameters,
         $created_at
     ) {
-        if (!is_string($execution_uuid) || !preg_match('/^[0-9a-f-]{36}$/i', $execution_uuid)) {
+        if (!is_string($execution_uuid) || !preg_match('/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i', $execution_uuid)) {
             throw new InvalidArgumentException('Execution UUID must be a UUID.');
         }
         if (!is_string($action_id) || $action_id === '') {
