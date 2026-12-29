@@ -67,4 +67,17 @@ final class ActionContextTest extends TestCase
 
         $this->assertNotSame($first->get_operation_fingerprint(), $second->get_operation_fingerprint());
     }
+    public function test_rejects_malformed_execution_uuids()
+    {
+        $this->expectException(\\InvalidArgumentException::class);
+
+        new ActionContext(
+            '------------------------------------',
+            'mws/example/noop',
+            '1.0.0',
+            7,
+            array(),
+            1700000000
+        );
+    }
 }
