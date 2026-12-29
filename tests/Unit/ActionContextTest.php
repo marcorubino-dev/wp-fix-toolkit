@@ -80,4 +80,17 @@ final class ActionContextTest extends TestCase
             1700000000
         );
     }
+    public function test_rejects_non_finite_float_parameters()
+    {
+        $this->expectException(\\InvalidArgumentException::class);
+
+        new ActionContext(
+            '123e4567-e89b-12d3-a456-426614174000',
+            'mws/example/noop',
+            '1.0.0',
+            7,
+            array('measurement' => INF),
+            1700000000
+        );
+    }
 }
