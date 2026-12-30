@@ -117,7 +117,7 @@ final class ExecutionCoordinatorTest extends TestCase
     public function test_it_rejects_approval_for_another_operation()
     {
         $action = $this->action();
-        $wrong = new ExecutionApproval('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'mws-test/test-noop', '1.0.0', $this->context()->get_operation_fingerprint(), 9, 1700000000);
+        $wrong = new ExecutionApproval('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', 'mws-test/test-noop', '1.0.0', $this->context()->get_operation_fingerprint(), 9, 1700000000);
         $outcome = $this->coordinator($action)->execute($this->context(), $wrong);
         $this->assertSame('approval_unavailable', $outcome->get_code());
         $this->assertSame(0, $action->execution_calls);
